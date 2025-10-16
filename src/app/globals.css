@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	--background: #ffffff;
+	--foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+	:root {
+		--background: #0a0a0a;
+		--foreground: #ededed;
+	}
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+	background: var(--background);
+	color: var(--foreground);
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.loader {
+	width: 25px;
+	height: 25px;
+	border-radius: 50%;
+	display: inline-block;
+	border-top: 2px solid #0af2fa;
+	border-right: 2px solid transparent;
+	box-sizing: border-box;
+	animation: rotation 1s linear infinite;
+}
+.loader::after {
+	content: "";
+	box-sizing: border-box;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 25px;
+	height: 25px;
+	border-radius: 50%;
+	border-left: 2px solid #f89809;
+	border-bottom: 2px solid transparent;
+	animation: rotation 0.5s linear infinite reverse;
+}
+@keyframes rotation {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.shadow-4 {
+	box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.shadow-14 {
+	box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+		rgba(0, 0, 0, 0.3) 0px 0px 0px -6px,
+		rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+}
+.shadow-14-2 {
+	box-shadow: rgba(50, 50, 93, 0.25) 0px 0px 0px 0px,
+		rgba(0, 0, 0, 0.3) 0px 0px 0px -1px,
+		rgba(10, 37, 64, 0.35) 0px -0px 2px 0px inset;
+}
+
+.shadow-15 {
+	box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset,
+		rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+		rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+}
+
+.shadow-19 {
+	box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
+		rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+}
+.shadow-20 {
+	box-shadow: rgb(38, 57, 77) 0px 10px 30px -10px;
+}
+.shadow-22 {
+	box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
+		rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+}
+.shadow-22-2 {
+	box-shadow: rgba(1, 226, 215, 0.6) 0px 1px 12px -0px,
+		rgba(1, 226, 215, 0.5) 0px 1px 7px -0px;
+}
+.shadow-25 {
+	box-shadow: rgba(0, 0, 0, 0.25) 0px 10px 30px -14px inset,
+		rgba(0, 0, 0, 0.3) 0px 8px 34px -20px inset,
+		rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+}
+.shadow-27 {
+	box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 3px,
+		rgba(255, 255, 255, 0.24) 0px 1px 2px;
+}
+.shadow-32 {
+	box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+		rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+.shadow-41 {
+	box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 4px 0px inset;
+}
+.shadow-41-2 {
+	box-shadow: rgba(25, 255, 255, 0.26) 0px 2px 6px 2px inset;
+}
+.shadow-41-3 {
+	box-shadow: rgba(226, 211, 1, 0.26) 0px 2px 6px 2px inset;
+}
+.shadow-47 {
+	box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 5px;
+}
+.shadow-63 {
+	box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px 0px,
+		rgba(136, 165, 191, 0.8) -6px -2px 16px 0px;
+}
+.shadow-63-2 {
+	box-shadow: rgba(0, 238, 178, 0.48) 6px 2px 16px 0px,
+		rgba(255, 255, 255, 0.8) -6px -2px 16px 0px;
+}
+.shadow-64 {
+	box-shadow: rgba(17, 17, 26, 0.1) 0px 1px 0px;
+}
+.shadow-88 {
+	box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+}
+.shadow-89 {
+	box-shadow: rgba(255, 255, 255, 0.4) 0px 2px 4px,
+		rgba(255, 255, 255, 0.3) 0px 7px 13px -3px,
+		rgba(255, 255, 255, 0.2) 0px -3px 0px inset;
+}
+.shadow-92 {
+	box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px,
+		rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+}
+
+.shadow-blue {
+	box-shadow: rgba(1, 136, 226, 0.6) 0px 1px 12px -0px,
+		rgba(1, 136, 226, 0.5) 0px 1px 7px -0px;
+}
+.shadow-green {
+	box-shadow: rgba(1, 143, 136, 0.6) 0px 1px 12px -0px,
+		rgba(1, 143, 136, 0.5) 0px 1px 7px -0px;
+}
+.shadow-gray {
+	box-shadow: rgba(70, 70, 70, 0.6) 0px 1px 12px -0px,
+		rgba(70, 70, 70, 0.5) 0px 1px 7px -0px;
+}
+.shadow-rose {
+	box-shadow: rgba(226, 1, 113, 0.6) 0px 1px 12px -0px,
+		rgba(226, 1, 113, 0.5) 0px 1px 7px -0px;
 }
