@@ -25,6 +25,10 @@ body {
 	font-family: Arial, Helvetica, sans-serif;
 }
 
+.input {
+	@apply bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded px-2 py-1 focus:outline-none;
+}
+
 .loader {
 	width: 25px;
 	height: 25px;
