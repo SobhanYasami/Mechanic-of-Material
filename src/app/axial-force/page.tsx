@@ -15,7 +15,7 @@ export default function RodThermalExpansionCanvas() {
 	const [touchingC, setTouchingC] = useState(false);
 
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
-	const animationRef = useRef<number>();
+	const animationRef = useRef<number>(null);
 
 	// Compute expansion and contact
 	useEffect(() => {
@@ -38,7 +38,7 @@ export default function RodThermalExpansionCanvas() {
 	// Scale: 1 mm real = 100 mm
 	const scale = 300; // 1 m = 10000 px
 	const baseLengthPx = L * scale;
-	const gapPx = gap * scale * 10;
+	const gapPx = gap * scale * 20;
 	const originX = 100;
 	const baselineY = 180;
 
@@ -62,6 +62,7 @@ export default function RodThermalExpansionCanvas() {
 			const rodLengthPx =
 				baseLengthPx +
 				(targetLength - baseLengthPx) *
+					20 *
 					(0.5 - 0.5 * Math.cos(Math.PI * animationProgress)); // ease-in-out
 
 			// Clear canvas
@@ -79,10 +80,8 @@ export default function RodThermalExpansionCanvas() {
 			ctx.fillStyle = "#444";
 			// Support A
 			ctx.fillRect(originX - 10, baselineY - 80, 20, 80);
-			// Support B (fixed middle)
-			ctx.fillRect(originX + baseLengthPx - 30, baselineY - 40, 10, 40);
 			// Support C (gap from B)
-			ctx.fillRect(originX + baseLengthPx + gapPx - 0, baselineY - 80, 20, 80);
+			ctx.fillRect(originX + baseLengthPx + gapPx, baselineY - 80, 20, 80);
 
 			// Draw rod
 			ctx.fillStyle = touchingC ? "#f87171" : "#3b82f6";
@@ -143,7 +142,7 @@ export default function RodThermalExpansionCanvas() {
 	}, [L, Lnew, gap, deltaT, touchingC]);
 
 	return (
-		<div className='flex flex-col items-center gap-6 p-8 bg-gray-50 dark:bg-gray-900 min-h-screen'>
+		<div className='flex flex-col items-center gap-6 p-8 bg-gray-50 dark:bg-gray-900 h-[calc(100vh-40px)]'>
 			<h1 className='text-2xl font-bold text-blue-600 dark:text-blue-400'>
 				Thermal Expansion of a Constrained Rod (Canvas)
 			</h1>
@@ -219,7 +218,7 @@ export default function RodThermalExpansionCanvas() {
 				ref={canvasRef}
 				width={1000}
 				height={300}
-				className='bg-white dark:bg-gray-800 border border-gray-400 rounded-md shadow-md'
+				className='bg-white dark:bg-gray-800 rounded-md shadow-md'
 			></canvas>
 
 			{/* Results */}
